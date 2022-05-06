@@ -13,7 +13,7 @@ El objetivo de un juego de Escape Room se deduce por su nombre, “Escapar de la
 Sobre los años 70, la popularidad de los videojuegos iba en aumento. Las tecnologías avanzaban y permitían a los desarrolladores utilizar elementos visuales y abandonar los juegos basados en comandos de texto para ofrecer experiencias de juego novedosas. El primer juego de Escape Room fue publicado en 1983, llamado Planet Mephius.
 El género fue ganando popularidad, más con el aumento del acceso a internet por parte de la población. La idea de un personaje atrapado en una habitación que es un puzle gigante que esconde la solución para escapar se presentó atractiva hasta el punto de crearse salas de Escape Room reales en todo el mundo.
 El impulso generado por contenido diferente a los videojuegos, como películas o las mencionadas salas de juego reales, contribuyen a que estos productos se mantengan relevantes en el mercado para los aficionados de los puzles, con opciones para todo tipo de plataformas, incluyendo móviles.
-Juegos similares en el sector:
+JUEGOS SIMILARES EN EL SECTOR
 999: 9 Hours, 9 Persons, 9 Doors (2009):
 	En este juego, el jugador controla a un joven que un día es secuestrado y obligado a participar en un macabro juego en el que debe descubrir la manera de escapar de varias habitaciones y descubrir el misterio que le rodea, con normas que ponen en peligro su vida y las de los otros 8 participantes. El videojuegojuego une partes de tipo Escape Room con escenas de tipo novela visual para ofrecer una experiencia intensa con varios finales posibles.
 The Witness (2016):
@@ -33,8 +33,9 @@ CANALES DE DISTRIBUCIÓN
 Mi producto busca ofrecer al jugador un juego de tipo Escape Room, con una estética 2D sencilla y a la vez reminiscente de videojuegos clásicos que impulsaron el sector en general. Se busca una experiencia de juego ligera y agradable, que invite al jugador a resolver los problemas planteados. El juego presentará al jugador soluciones diferentes a los puzles que se generarán al empezar cada sala, de manera que no se pueda obtener la solución final directamente de fuentes externas.
 Para ofrecer un paquete completo frente a un juego basado en rompecabezas, el producto irá acompañado de un manual para dar pistas y apoyo al jugador.
 
-2.   ANÁLISIS DE LA SOLUCIÓN
-2.1.  	Planificación de tareas
+2.   PLANIFICACIÓN DE TAREAS Y ESTIMACIÓN DE COSTES
+2.1.  	Planificación y organización de tareas
+2.1.1. Planificación
 Para facilitar el seguimiento y progreso del proyecto, es muy importante realizar una planificación de tareas y establecer tiempos límite y estimaciones de duración de cada tarea. Hay que tratar de hacer estimaciones lo más precisas posible para evitar retrasos en las entregas.
 Para la planificación de mi proyecto he utilizado la herramienta Projects de Github en la que se crea un kanban con tareas por hacer, en progreso y completadas.
 
@@ -51,11 +52,71 @@ A continuación se detallan los hitos a realizar con sus fechas límite:
 29/05/2022 → Análisis tecnológico.
 12/06/2022 → Elementos a implementar.
 19/06/2022 → Entrega de proyecto, documentación y repositorio.
-2.2.  	Flujo de trabajo
+2.1.2.  	Flujo de trabajo
 El flujo de trabajo del proyecto se basa en la existencia de dos ramas en el repositorio. Una rama main, que es la principal y tendrá funcionalidades ya probadas. Y una rama Development, que es en la que se desarrollan nuevas funcionalidades. Una vez comprobado que funciona correctamente, se pasan esas modificaciones a la rama main.
 
-2.3.  	Wiki del proyecto
+2.1.3.  	Wiki del proyecto
 Para documentar el proyecto, se utiliza la herramienta de wiki de Github, que permite añadir al repositorio información referente al proyecto. Este será el lugar donde se almacenará la documentación ya existente y la que queda por hacer.
+2.2. Estimación de costes y recursos
+La estimación de recursos consiste en realizar una aproximación de las necesidades monetarias para llevar a cabo el proyecto. Una estimación precisa es complicada sobre todo en las primeras fases.
+Las estimaciones se refieren tanto a elementos físicos (como hardware, utensilios o instalaciones), software (Programas, licencias…) y costes humanos. También se deben tener en cuenta posibles contingencias.
+2.2.1. Hardware
+Para el desarrollo del proyecto los recursos utilizados se limitan a mi equipo personal. (Portátil con Windows y móvil Android). 
+Adicionalmente se usará una memoria externa para almacenar copias del proyecto en físico. Dada la escala del proyecto, 32 GB serán suficiente espacio. (12 euros)
+2.2.2. Software
+Para desarrollar el proyecto se utilizarán los siguientes recursos de software:
+Unity: Plataforma de desarrollo de videojuegos multiplataforma. (Gratuito)
+Visual Studio Code: Para escribir el código del proyecto. (Gratuito)
+GitHub: Plataforma para control de versiones en la nube. Contiene recursos útiles como Wiki y organización del proyecto con modelo kanban (Gratuito)
+GitHub Desktop: Programa para gestionar Git y clonar el repositorio en local. (Gratuito)
+Ibis Paint: Programa de dispositivos móviles para dibujo y diseño. (Gratuito)
+Paquete Office: Se emplean herramientas para crear documentación. (Licencia disponible inicialmente en el equipo de trabajo).
+Google Docs: Para revisión de la documentación en línea.
+Assets de Unity: Elementos del juego, por ejemplo personajes, objetos, música o recursos de funcionamiento. Se recurre a páginas web donde se distribuyen assets. (En principio todo será gratuito, sin embargo es posible realizar algún desembolso para adquirir algún asset que se estime importante y del que no exista una variante gratuita, ni pueda elaborarlo personalmente)
+Steam: Para distribuir el programa se utilizará la plataforma de videojuegos Steam. (100€ para subir un juego, reembolsable si se alcanza 1000€ de beneficio).
+2.2.3. Humano
+Solo habrá un desarrollador, que realizará el código, búsqueda de assets, documentación y las demás tareas. 
+La duración estimada del desarrollo del juego son 300 horas.
+La duración estimada para elaborar la documentación son 60 horas.
+2.3. Herramientas usadas
+Para desarrollar el juego se usará la plataforma para juegos multiplataforma  Unity. Para editar código C# de los script se utilizará Visual Studio Code. Para crear y editar imágenes se emplea Ibis Paint (Aplicación de Android). Para elaborar la documentación se usará Microsoft Office y Google Docs.
+2.4. Gestión de riesgos
+A continuación se detallan los riesgos relacionados con el proyecto y las acciones que se realizarán en caso de que ocurran.
+Planificación
+Problema
+Tratamiento
+El tiempo total estimado es insuficiente para finalizar la aplicación.
+Priorizar la funcionalidad frente al volumen de contenido. Se preferirá tener menos niveles, pero completos de manera que se pueda entregar un proyecto en estado jugable en su totalidad.
+Retraso en una tarea que produce retrasos en cascada.
+Evaluar la cantidad de tiempo perdido y posponer partes no esenciales para el funcionamiento.
+
+
+Organización y gestión
+Problema
+Tratamiento
+Un solo empleado para realizar todas las tareas relativas al proyecto, dificultando su desempeño.
+Se dará prioridad a la funcionalidad básica frente a elementos como la consistencia de los gráficos o el número de niveles.
+
+
+Ambiente/Infraestructura de desarrollo
+Problema
+Tratamiento
+Una herramienta no funciona como se esperaba.
+Si no se encuentra una solución breve, se optará por buscar una herramienta alternativa.
+Curva de aprendizaje elevada para el uso de una herramienta.
+Se empleará tiempo para aprender el programa desde la base. Se pospondrán elementos menos importantes del proyecto. 
+Introducir una funcionalidad es más difícil de lo esperado.
+Se evaluará la importancia de dicha funcionalidad. Si se estima esencial, se le dará alta prioridad a costa de otras tareas. En caso contrario, se pospondrá su implementación.
+
+
+Producto
+Problema
+Tratamiento
+Tiempo insuficiente para realizar las pruebas pertinentes en partes más complejas del juego.
+Se realizarán las pruebas más importantes para lograr que el juego pueda progresar.
+Calidad inferior a la requerida.
+Se priorizarán los elementos fundamentales para tener una aplicación completa.
+
 
 3.   ANÁLISIS DE LA SOLUCIÓN
 3.1.  	Análisis de la solución (requisitos, mapas de usuario...)
