@@ -1,0 +1,93 @@
+6.   TESTEO Y PRUEBAS DE LA SOLUCION
+6.1.  	Plan de pruebas
+Una parte muy importante del desarrollo es realizar pruebas para comprobar el correcto funcionamiento de los diversos elementos y sistemas que componen el juego.
+-	Primera ejecución del programa: 
+-	Solo la primera vez que se ejecute el juego debe crearse un fichero con extensión .db en el que se crean las tablas que contienen la información necesaria para el juego.
+ 
+-	Creación de partida:
+-	No se puede confirmar si el texto está vacío o son espacios en blanco.
+
+Al probar un nombre compuesto solo por espacios, se observa que el botón confirmar esta desactivado.
+ 
+
+-	Permite repetir nombre, pera asigna distinto código identificador.
+ 
+-	Abandonar una partida a medias:
+-	Hay un registro en la pantalla cargar.
+-	Indica la escena en la que se dejó de jugar
+-	Al pulsarlo inicia esa escena.
+Se crea la partida prueba2, y se interrumpe al empezar la escena 2. 
+ 
+La partida empieza en la escena 2 al pulsar en el botón de prueba2.
+-	Completar una partida:
+-	Desaparece su registro de la pantalla cargar.
+-	Se crea un registro en la pantalla resultados.
+-	Hay datos de tiempo de cada puzle y el total que es la suma de los anteriores.
+
+Se prueba a completar una partida con el usuario prueba2. Desde el menú principal se pulsa el botón Resultados y tiene su registro con tiempos parciales y total.
+ 
+
+-	Control del personaje:
+-	Mira en la dirección de movimiento.
+-	Realiza animación de caminar mientras se mueve.
+Se dirige al personaje en las 4 direcciones. También admite movimiento en otras direcciones, pero sus posiciones se determinan por el eje y sentido más predominante, ajustándose a los sprites disponibles, como es habitual en juegos 2D. Al detenerse se queda mirando el la dirección que se estaba moviendo.
+     
+-	No puede moverse al iniciar una interacción (diálogo o abrir panel) y se vuelve a poder mover al terminarla.
+
+Se utiliza un booleano para prohibir el movimiento al interactuar, y habilitarlo de nuevo al terminar. Se controla cada escenario, particularmente el que tiene un Timeline seguido de dialogo. En el instante de transición entre ambas, se podían realizar acciones no pretendidas como abrir el menú de pausa con la tecla Escape, solucionado tratando esas dos partes como un único bloque.
+
+-	Menú de salir de la partida:
+-	Volver al menú regresa a la pantalla inicial.
+-	Cerrar juego cierra por completo la aplicación.
+Se prueban en mitad de una partida, y realizan sus funciones pretendidas.
+ 
+-	Panel numérico:
+-	Escribe el número pulsado
+-	Borra lo escrito con el botón CE
+-	Solo permite 4 números
+-	Comprobar numero con el botón >>. Si falla borra el número y si acierta cierra el panel y desaparece la puerta.
+Al marcar el quinto número, no se escribe nada. Si se quiere modificar la cifra, se debe borrar el número entero con CE.
+ 
+El botón de confirmar funciona como se pretende. La puerta desaparece al acertar, dejando un espacio al que el jugador se debe dirigir para ganar la escena.
+ 
+-	Terminar nivel
+-	Aparece pantalla intermedia para suavizar la transición entre escenas.
+-	Al abrir siguiente sala, se actualiza el progreso de la partida.
+Al acabar cada nivel cruzando la puerta final, se visualiza el siguiente panel durante un tiempo determinado. Después se abre la siguiente escena y entonces se actualiza la partida como se comprobó en una prueba anterior.
+ 
+
+PRUEBAS DE LÓGICA DE LOS NIVELES DEL JUEGO
+Además de las pruebas ya expuestas, los videojuegos implican numerosas interacciones entre objetos y ejecución simultanea de múltiples procesos que en muchas ocasiones dan resultados inesperados y difíciles de predecir, conocidos como bugs. Algunos pueden ser inofensivos y otros ser críticos para el progreso del juego.
+El desarrollo ha incluido muchas pruebas para reducir en la medida posible el número de fallos. A continuación se presenta una muestra de pruebas importantes para poder completar el juego exitosamente:
+-	Nivel 1
+-	Para obtener uno de los números, es necesario “mirar al cielo estrellado”. Esto implica apagar la luz de la sala y encender la lámpara de la mesita. Solo al cumplir estas condiciones, el personaje se puede tumbar en la cama y descubrir la pista en el techo. Se prueban las combinaciones posibles y que solo se obtenga en la correcta.
+ 
+ 
+-	Una pista está en el jarrón del estante. Para alcanzarla se debe empujar una silla a una posición cercana y entonces interactuar con ella para ver cómo se sube y obtiene la pista. Se prueban las opciones:
+ 
+    
+-	Nivel 2
+-	Ambientado en un cuarto de baño, todas las acciones conducen a conseguir que se empañe el espejo para ver los números dibujados en él. Por ejemplo, necesitas encontrar un tapón para ponerlo en la bañera. Solo al conseguirlo debe preguntar si quieres ponerlo:
+ 
+-	El dialogo generado con Ink admite variables que deben reaccionar al estado de la bañera, según las decisiones del jugador:
+ 
+-	Se prueban todas las combinaciones. A destacar que llenar la bañera de agua se refleja en la imagen y que solo el agua caliente empaña el espejo.
+
+ 	 
+  	 
+-	Nivel 3
+-	Hay una nevera con 2 objetos posibles por coger. Solo al tenerlos se puede interaccionar con otros. Al usarlos se pierden, y no se puede tener los dos a la vez. Se comprueba que el diálogo te de la opción de dejar el objeto donde estaba:
+ 
+ 
+ 
+-	El portátil de la mesa es una base de datos de menús, donde usas listas desplegables y buscas resultados. Se comprueba que hace búsquedas en la tabla de menús de la base de datos al pulsar en Buscar.
+ 
+
+6.2.  	Solución a problemas encontrados
+Aunque el desarrollo del proyecto ha sido suficientemente fluido, me he encontrado con algunos problemas que requirieron investigación y pruebas:
+SISTEMA DE DIÁLOGO
+En un principio fui capaz de diseñar un sistema sencillo basado en ir cargando en un elemento text una lista de String. Demostró ser efectivo para diálogos sencillos. Sin embargo, a la hora de hacer texto más elaborado y decisiones se quedó corto y hubo que recurrir a otras alternativas.
+Finalmente descubrí la herramienta Ink con su editor Inky, que permite construir diálogo con decisiones de forma sencilla, y viene acompañado de tutoriales para crear la base del código. El sistema de diálogo se gestiona desde un gameObject con un script llamado InkManager, que recoge el texto elaborado traducido automáticamente a JSON que se puede leer línea por línea.
+También hay que destacar que en algunos casos ha sido necesario modificar una variable de Ink desde el código del juego de Unity y viceversa.
+CREACIÓN DEL MUNDO DEL JUEGO
+El primer reto con el que me encontré en mi proyecto fue traducir el aprendizaje de clase con juegos 3D a un mundo 2D, donde todo está sujeto a normas más rígidas. He aprendido a buscar y recortar tilesets con las herramientas de Unity para usarlos como suelo, paredes u objetos del juego. Además, para que estéticamente el juego sea uniforme, hay que encontrar assets con estilos similares lo que limita bastante las opciones si no empleas bastante tiempo en aprender y crear los tuyos propios o pagas a alguien para que los cree para tu proyecto.
