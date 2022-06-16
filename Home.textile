@@ -1,0 +1,31 @@
+1.   PRESENTACIÓN DEL PROYECTO
+1.1.	Explicación resumida
+El proyecto consiste en la creación un juego de temática Escape Room y puzles, donde el objetivo es investigar una serie de salas cerradas para interaccionar sus elementos en busca de pistas que te permitan escapar. Dichos niveles serán escenas diferentes y estarán ambientados en diversas habitaciones de una casa y se jugarán en un orden determinado y conectados por un argumento ligero.
+Este juego será desarrollado en Unity, contará con una estética 2D y se apoyará en descripciones de texto e imágenes para dar mayor detalle a ciertos objetos cuando estos sean inspeccionados.
+El juego contará con una base de datos interna para que puedan existir soluciones distintas a ciertos planteamientos en diferentes partidas. Por ejemplo, se distribuirán datos sobre un elemento desconocido en diferentes puntos de la sala, que deben ser recogidos para realizar una búsqueda de la que se obtenga un único resultado que llevará a la solución del puzle.
+1.2.	Estudio de mercado
+Los juegos de tipo aventura son un sector abundante en el mercado de los videojuegos y que engloba una gran variedad de títulos. Estos se definen por no priorizar los reflejos del jugador y presentar elementos como la investigación, exploración, deducción y toma de decisiones. A menudo presentan al jugador puzles para resolver.
+Suelen ser acompañados por una narrativa que une los retos que presenta el juego y que puede ser de cualquier tipo, como son fantasía, ciencia ficción, suspense, misterio, miedo, o incluso comedia.
+Dentro de estos juegos de aventura, se encuentra el subsector de aventura de rompecabezas, que son los que ponen mayor énfasis en explorar el entorno para lograr avanzar. Aquí se incluyen los juegos de Escape Room, que es género concreto de nuestro juego.
+El objetivo de un juego de Escape Room se deduce por su nombre, “Escapar de la habitación”. Su presentación habitual consiste en un personaje controlable en un entorno cerrado que debe investigar con el objetivo de salir, generalmente encontrando una llave o un código para desbloquear una puerta cerrada. Para encontrarla deberá interaccionar con elementos, encontrar pistas y resolver diversos problemas. También pueden presentar un formato point-and-click, en las que el jugador navega entre pantallas que representan diferentes zonas de la sala e interactúa con sus elementos mediante clicks, es el estilo predominante sobre todo en los inicios de este tipo de juegos.
+Sobre los años 70, la popularidad de los videojuegos iba en aumento. Las tecnologías avanzaban y permitían a los desarrolladores utilizar elementos visuales y abandonar los juegos basados en comandos de texto para ofrecer experiencias de juego novedosas. El primer juego de Escape Room fue publicado en 1983, llamado Planet Mephius.
+El género fue ganando popularidad, más con el aumento del acceso a internet por parte de la población. La idea de un personaje atrapado en una habitación que es un puzle gigante que esconde la solución para escapar se presentó atractiva hasta el punto de crearse salas de Escape Room reales en todo el mundo.
+El impulso generado por contenido diferente a los videojuegos, como películas o las mencionadas salas de juego reales, contribuyen a que estos productos se mantengan relevantes en el mercado para los aficionados de los puzles, con opciones para todo tipo de plataformas, incluyendo móviles.
+JUEGOS SIMILARES EN EL SECTOR
+999: 9 Hours, 9 Persons, 9 Doors (2009):
+	En este juego, el jugador controla a un joven que un día es secuestrado y obligado a participar en un macabro juego en el que debe descubrir la manera de escapar de varias habitaciones y descubrir el misterio que le rodea, con normas que ponen en peligro su vida y las de los otros 8 participantes. El videojuego une partes de tipo Escape Room con escenas de tipo novela visual para ofrecer una experiencia intensa con varios finales posibles.
+The Witness (2016):
+El juego trata de un hombre atrapado solo en una isla. Para poder avanzar, debe ir resolviendo puzles que dan acceso a otros con la misma temática pero sucesivamente más difíciles.
+Secret Files: Tunguska (2006):
+	En este juego controlas a una chica que investiga la misteriosa desaparición de su padre, un científico sumido en una importante investigación. Para ello, deberá ir hablando con gente y encontrando y combinando objetos para resolver los retos que se le presenten.
+ANÁLISIS DAFO
+Análisis interno:
+-	Fortalezas: El juego combina la jugabilidad de Escape Room con el siempre añorado estilo 2D predominante en juegos clásicos.
+-	Debilidades: Puzles sencillos para jugadores avanzados y corta duración.
+Análisis externo:
+-	Oportunidades: El crecimiento de la popularidad de las Escape Room reales hace más visible el género, haciendo más atrayentes los videojuegos de dicha temática.
+-	Amenazas: Mucha competencia de juegos con alto presupuesto.
+CANALES DE DISTRIBUCIÓN
+	En el caso de que el proyecto prospere y se consideré válido para llevarlo al público, el canal de distribución elegido será la plataforma de videojuegos Steam.
+1.3.	Valor del producto
+Mi producto busca ofrecer al jugador un juego de tipo Escape Room, con una estética 2D sencilla y a la vez reminiscente de videojuegos clásicos que impulsaron el sector en general. Se busca una experiencia de juego ligera y agradable, que invite al jugador a resolver los problemas planteados. El juego presentará al jugador soluciones diferentes a los puzles que se generarán al empezar cada sala, de manera que no se pueda obtener la solución final directamente de fuentes externas.
