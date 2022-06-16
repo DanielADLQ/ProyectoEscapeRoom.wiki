@@ -1,0 +1,100 @@
+4.   DISEÑO DE LA SOLUCIÓN
+4.1.  	Diseño de la interfaz de usuario y prototipos
+La interfaz de usuario es el medio por el que el usuario puede interactuar con la aplicación. Es importante que sea sencilla e intuitiva para que el jugador pueda centrarse en disfrutar el juego sin añadir complicaciones ni frustración por el uso.
+ESTÉTICA
+El juego va a utilizar una estética clásica 2D. Para lograrlo, se requiere buscar assets pixelados para representar las escenas que además deben ser de un estilo uniforme.
+COLORES
+La paleta de colores elegida para la aplicación consiste en los siguientes:
+-	Azul celeste (#52BEDE):
+ 
+El azul en sus tonalidades claras evoca sensaciones cómo:
+-	Serenidad
+-	Concentración
+Ambas son características importantes para un juego basado en resolver puzles.
+-	Naranja (#D4A337)
+ 
+El color naranja en tonalidades claras se relaciona con sensaciones como:
+-	Creatividad
+-	Confianza
+-	Independencia
+Estas son cualidades que definen a nuestra protagonista, que debe hacer uso de su ingenio para escapar de salas cerradas sin ayuda.	
+En su vertiente negativa, este color puede representar lo artificial, cualidad que también responda a la temática del juego ya que la protagonista se encuentra de repente atrapada en su propia casa.
+
+PROTOTIPADO
+PANTALLA DE INICIO
+Es la pantalla que se muestra al iniciar la aplicación y desde la que se accede a las demás funciones.
+ 
+
+PANTALLA DE JUEGO
+Pantalla en la que transcurre el juego a través de diferentes niveles por medio de un personaje controlable con el teclado. Cada nivel tendrá una puerta cerrada que habrá que abrir para escapar.
+ 
+DIÁLOGOS
+Al interactuar con determinados objetos, saldrá un cuadro de diálogo que mostrará descripciones o pistas.
+ 
+DIÁLOGOS CON OPCIONES
+Determinados diálogos presentarán opciones al jugador que podrá seleccionar para llevar a distintos resultados.
+ 
+PANTALLA PARA INTRODUCIR CÓDIGOS
+La misión principal de cada nivel es escapar a través de una puerta cerrada. Para ello, se debe introducir un código (mediante clicks de botones en pantalla) que se debe obtener investigando el nivel.
+ 
+PANTALLA DE CRÉDITOS
+Se habilitará una pantalla para atribuir a las personas que han creado los assets que se han descargado.
+ 
+PANTALLA DE RESULTADOS
+Esta pantalla mostrará estadísticas de las partidas finalizadas, como el tiempo que se ha tardado en finalizar cada puzle.
+ 
+PANTALLA DE ESCRIBIR NOMBRE
+Al principio de una partida, se pedirá al jugador introducir un nombre identificativo para mostrar en otros menús como el de cargar partida o mostrar resultados.
+ 
+PANTALLA DE CARGAR PARTIDA
+Cuando existan partidas guardadas, se debe seleccionar cual se quiere continuar. Al pulsar en CARGAR en el menú principal, se muestra la pantalla.
+ 
+4.2.  	Diagrama de clases
+Un diagrama de clases en UML(Lenguaje Unificado de Modelado) es un diagrama que sirve para describir la estructura del sistema, mostrando sus clases y las relaciones entre ellos.
+Para el proyecto de Unity, toma gran relevancia conocer los tipos de elementos presentes en el juego que serán los que cuenten con los scripts entre sus componentes para hilar el funcionamiento del juego.
+PERSONAJE CONTROLABLE
+El elemento a través del cual el jugador puede experimentar el juego. Cuenta con una clase PlayerController que define su movimiento. Además, la mayoría de GameObject presentes en el juego requieren detectar mediante trigger si el personaje está cerca para llevar a cabo sus correspondientes funciones.
+OBJETO INTERACTUABLE
+Todo aquel elemento que responde a acciones realizadas por el jugador. Contienen texto en ficheros JSON generado mediante lenguaje Ink que se mostrará cuando el jugador interactúe con ellos gracias a un script que gestiona el avance del diálogo línea por línea, con variantes que correspondan a distintas situaciones del juego y preguntas con varias respuestas posibles.
+Algunos afectarán a variables importantes para el progreso del juego, modificando datos de scripts propios o de un script de variables globales.
+PUZLE
+Algunos objetos interactuables estarán relacionados entre sí mediante uno o varios scripts que determinan qué acciones se deben llevar a cabo entre ellos para llegar a una determinada solución.
+Hay puzles que se desarrollan en la vista normal del juego y otros que mostrarán una imagen con sus propias normal apoyándose en botones y otros elementos visuales.
+PUERTA FINAL
+Todos los niveles finalizan con una puerta cerrada que se debe desbloquear ingresando el código correcto en un panel numérico. Contará con funciones para comprobar si el número introducido es correcto o no. Además cuenta con un script que genera números aleatorios para que la solución sea distinta cada vez que se juegue.
+
+Para representar el flujo del juego en cada nivel, se realiza un diagrama que presenta la relación entre los elementos del juego.
+ 
+4.3.  	Diseño de la persistencia de la información
+Es importante determinar cuál es modo en que se almacenará la información de la aplicación. Fijándome en las características de mí juego, que se corresponden con aquellas de los juegos clásicos, como son:
+-	Juego offline
+-	Sin registro previo
+-	Posibilidad de guardar y continuar partida
+-	Estadísticas de la partida dentro del juego, como tiempo de finalización de cada nivel.
+	He decidido gestionar la información del juego en una base de datos SQL interna mediante un fichero SQLite. En este caso, esos resultados finales quedarán contenidos en cada juego (al mismo estilo de una máquina de arcade) y no se dispondrá de ranking globales, pues realmente este tipo de información es más relevante en otros tipos de juego como los de acción o shooter.
+	A continuación se indican las tablas que se almacenarán:
+PARTIDA
+	Contiene información de la partida. Es lo que se mostrará en la pantalla de resultados:
+-	IDPartida (PK)
+-	Nombre
+-	TiempoN (N Para cada nivel, almacenado en segundos como int)
+-	TiempoTotal (Suma de los tiempos de cada nivel)
+PUZLE_MENU
+	Hay un puzle que consiste en realizar consultas desde el juego a la base de datos. Se seleccionará una fila al azar al iniciar el nivel, y se repartirá su información por la sala. La temática es de alimentos.
+-	IDMenu (PK)
+-	CodigoSecreto
+-	Nombre
+-	Ingrediente1
+-	Ingrediente2
+-	Ingrediente3
+-	Ingrediente4
+
+El diagrama de clases se establece de la siguiente forma:
+ 
+4.4.  	Arquitectura del sistema
+Al no contar con funcionalidades online y no requerir operaciones concurrentes, el juego puede cubrir sus necesidades de almacenamiento y consulta con una base de datos autocontenida y sin servidores, en un único fichero. Para esto, el motor de base de datos SQLite se muestra como una opción ligera y eficaz.
+ 
+A continuación se muestra un esquema de la arquitectura del sistema:
+ 
+La aplicación se desarrolla en Unity, y se elaborará el producto final para Windows. Esta herramienta ofrece muchos recursos para el desarrollo de videojuegos. También posibilita la migración a otros entornos como Linux, Mac, IOs, Android e incluso videoconsolas.
+
