@@ -1,0 +1,28 @@
+7.   LANZAMIENTO Y PUESTA EN MARCHA
+La plataforma de destino elegida para el producto es Steam. En lo que respecta al almacenamiento de información del juego, se utiliza un fichero .db de SQLite que se genera automáticamente en la primera ejecución, sin funciones online.
+Para publicar el juego en Steam, se debe seguir una serie de pasos. Para cada juego que se quiera subir, se debe pagar 100 $.
+Primero es necesario registrarse en steamworks como desarrollador. Puede hacerse usando una cuenta de Steam existente.
+ 
+	Una vez dentro hay que rellenar una serie de formularios para dar información sobre datos como nombre o nombre de la compañía, cuanta bancaria o dirección.
+	También es necesario crear una página que será tu tienda de juegos en Steam.
+	En ésta página se pueden ver los juegos tus juegos sin publicar. Aquí se puede establecer la fecha de lanzamiento, siempre que el juego supere un proceso de evaluación. Para ser aprobado, se debe aportar previamente información:
+-	Datos básicos como nombre, desarrollador, redes sociales…
+-	Una descripción larga y otra breve que definan el juego.
+-	Rating: En función del contenido se debe establecer la edad mínima para jugar. Esto se puede obtener de una empresa oficial o esperar a que lo valoren.
+-	Opciones para acceso anticipado.
+-	Imágenes y trailers. Al menos uno debe ser sobre el sistema de juego en sí, es decir, no enfocado en escenas cinemáticas no jugables directamente.
+-	Contenido extra como Google Analytics, contenido descargable (DLC) o demos.
+
+ 
+Cuándo revises todo el contenido, lo puedes publicar para que se muestren los cambios de tu página.
+También debes establecer precio del juego e iconos. En muchos casos se hace una rebaja de lanzamiento para atraer jugadores.
+Para la propia subida del juego, es necesario los SO para los que estará disponible y datos como el directorio de instalación o nombre del ejecutable.
+
+ 
+	Para crear el build de subida a Steam, es necesario utilizar el SDK de Steamworks. Indicando datos de ID que te proporciona Steam, y guardando los archivos a subir en la carpeta de contenido.
+	Cuando finalmente hayas realizado todos los pasos previos para tu juego sin publicar, debes pulsar en el botón de Listo para Revisión. Un equipo de Valve analiza tu juego y da un veredicto sobre si es apto para su publicación o no, dando información de que necesitarías cambiar.
+
+ 
+	Una vez aprobado, puedes definir algunas opciones de publicación y confirmar el lanzamiento de tu juego en la plataforma.
+
+ 
