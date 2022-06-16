@@ -1,0 +1,95 @@
+5.   IMPLEMENTACIÓN DE LA SOLUCIÓN
+5.1.  	Análisis tecnológico
+Para llevar a cabo la implementación del proyecto, se estudian y analizan diferentes herramientas que nos pueden servir para el desarrollo.
+Comenzando por el propio juego, se observaron las siguientes opciones:
+GameMaker Studio
+Esta herramienta es una potente suite de desarrollo que se usa habitualmente para juegos 2D. Cuenta con una interfaz intuitiva y un lenguaje propio basado en C llamado GML.
+Aporta muchas opciones básicas para crear juegos sin necesidad de escribir código, por lo que es un buen punto de partida para principiantes, y cuenta con software integrado para gráficos y animación.
+Unity
+Unity es una herramienta de desarrollo de videojuegos potente y con muchas alternativas. Permite crear juegos en plataformas muy variadas entre las que se incluyen PC, iPhone, Android y videoconsolas. Utiliza el lenguaje C# para creación de scripts.
+Aunque inicialmente se presenta como un recurso para crear juegos 3D, su versatilidad lo hace apto para juegos 2D. Es utilizado tanto por desarrolladores independientes como por grandes editores.
+Adventure Game Studio
+Esta herramienta se especializa en la creación de juegos de aventura, para juegos que busquen mostrar historias, diálogos y rompecabezas.
+Cuenta con opciones para crear juegos sin código, aunque también permite crear tus propios scripts con un lenguaje propio similar a C.
+Sin embargo, está limitado a creación de juegos para Windows.
+RPG Maker
+Como bien indica su nombre, esta herramienta está pensada para crear juegos de rol de estilo japonés (Role Playing Game). Trae muchos recursos propios y opciones para crear tus juegos de forma sencilla y sin código. Aunque se ha partido de esta base para crear otros tipos de juego como shooters.
+Aunque está pensado para principiantes, con opciones para crear diálogo, combates, exploración y cinemáticas de forma sencilla, permite crear tu propio código utilizando el lenguaje Ruby.
+Unreal Engine 4
+Esta herramienta tiene una curva de aprendizaje muy elevada debido a que cuenta con herramientas de diseño avanzadas. Por tanto, es una herramienta más profesional.
+Cuenta con un sistema Blueprint para crear la lógica de juego e incluso crear juegos sin código. Para crear tus propios scripts, se utiliza el lenguaje C++.
+Unreal Engine permite distribuir tus juegos en múltiples plataformas, incluyendo móviles, videoconsolas y sistemas de realidad virtual.
+	
+	Para la elección del sistema de almacenamiento de datos del sistema, se valoran las siguientes opciones.
+	MySQL
+MySQL es un SGBD relacional que pertenece a Oracle. Es un software de código abierto que emplea el lenguaje SQL. Proporciona opciones para manipular la información basada en tablas.
+Para gestionar este SGBD, la opción más popular es usar la aplicación web basada en php llamada phpMyAdmin. Permite conexión a servidores remotos.
+SQLite
+	Es una herramienta de software libre, que permite almacenar datos de forma local en un dispositivo. Permite un acceso rápido a la información mediante consultas con lenguaje SQL.
+Su principal ventaja radica en su sencillez, potencia y eficacia, siendo muy popular para dispositivos con pocas capacidades de hardware, como móviles.
+
+ELECCIÓN
+Para el programa que voy a desarrollar, he decidido utilizar Unity. Comparada con otras de las opciones analizadas, no tiene tantas posibilidades para crear sin escribir código. Sin embargo, Unity aporta mucha flexibilidad para crear tus propios scripts, vincular otras herramientas y lanzar el producto final en diferentes plataformas. Lo cual lo hace preferible para el desarrollo actual e incluso es más válido en caso de que en el futuro se decida actualizar o añadir nuevos elementos o despliegues para nuevas plataformas.
+Respecto a la opción restante, Unreal Engine, la he descartado finalmente por ser menos intuitiva y no requerir los mejores gráficos disponibles al ser un juego 2D hecho con sprites.
+Para almacenar y tratar datos del programa, he elegido SQLite ya que cumple con las necesidades del programa al no requerir servidores. Por tanto, se aprovecha su sencillez y agilidad sin sufrir limitaciones en el desarrollo.
+
+5.2.  	Elementos a implementar
+En este apartado se muestran los elementos básicos de la implementación del juego.
+CREACIÓN DE LA BASE DE DATOS Y CONSULTA DE INFORMACIÓN
+Nada más iniciar el juego, nos encontramos con un menú en el que tenemos varios botones para realizar diferentes funciones.
+ 
+Lo primero que hace el programa es crear un fichero de base de datos SQLite y sus tablas, si no existían previamente. Esto es importante para tener datos de partida y la información necesaria para la lógica de algún puzle.
+ 
+ 
+Para empezar a jugar, se debe seleccionar Nuevo. Aquí podrás introducir un nombre en un InputText y al confirmar se inserta una nueva fila en la tabla de Partidas asignándole un código único como clave primaria.
+ 
+En la opción Cargar se hace una búsqueda de partidas que aún no están finalizadas, y se muestran en un botón dentro de un ScrollView indicando el código identificador, nombre de la partida y por qué nivel va. Las partidas se guardan mientras juegas.
+ 
+ 
+Al pulsar en una de estas partidas, recoge su id y te lleva a la escena indicada en tu progreso. El id es necesario para los guardados posteriores.
+ 
+El menú Resultados también hace consultas en base de datos, pero en este caso localiza las partidas que ya han acabado, generando un panel para cada uno que informa de datos como el tiempo de juego total y de cada nivel. Están ordenados por menor tiempo, a modo de ranking.
+ 
+ 
+FUNCIONAMIENTO DEL JUEGO
+Una vez creamos o cargamos una partida, podemos jugar. Para esto, controlamos un personaje que tiene asignado un script de movimiento. Puedes caminar con las teclas de dirección.
+
+ 
+	El personaje tiene un set de animaciones que reaccionan a la dirección en la que se está moviendo, simulando sus pasos en dicha dirección o quedándose quieto mirando en la dirección que finalizó.
+ 
+ 
+Al acercarse a ciertos objetos y pulsar la tecla Z se generará una interacción. Para detectar si el jugador está en dicho rango se usa un trigger:
+ 
+	La interacción incluye en muchas ocasiones la aparición de texto para dar descripciones o pistas. Se muestra un panel con diálogo y un botón para avanzar a la siguiente línea. El texto se ha generado con lenguaje Ink, que proporciona un JSON que se pasa al objeto que vaya a mostrarlo.
+	 
+El diálogo se gestiona desde un objeto llamado InkManager.
+ 
+ 
+	Algunas veces se muestran varias opciones posibles para avanzar el diálogo. Cada opción posible instancia un botón de selección.
+ 
+ 
+Algunas interacciones se deben registrar para cambiar el comportamiento de ese objeto u otros. Para esto se dispone de una clase GlobalVariables.
+ 
+Para superar el nivel, es necesario introducir un código secreto en un panel numérico. El panel aparece al inspeccionar la puerta final. Pulsando los botones puedes introducir números, borrar lo que has escrito y probar si el código es correcto.
+También hay un botón rojo que cierra el panel. Es un elemento recurrente en varios paneles del juego.
+ 
+ 
+El código que hay que introducir cambia en cada partida. Para las escenas 1 y 2 se crea un número aleatorio entre 0000 y 9999. Se crea cifra a cifra para mostrar los números por separado repartidos por el nivel.
+ 
+El código secreto del nivel 3 depende de una tabla de la base de datos. Al empezar el nivel se eligen al azar varios criterios (en este caso, alimentos) y se localiza una fila única. Este registro tiene asignado un número de 4 cifras que es la solución del puzle, y las pistas son los alimentos que se deben seleccionar en unos desplegables para descubrir el número.
+ 
+	Cuando resuelves el código, la puerta se abre, y al avanzar se lanza mediante trigger un código para cambiar de escena.
+ 
+	En ciertas ocasiones se lanza una secuencia animada creada con la herramienta Timeline. Sirven para dotar al juego de mayor personalidad o indicar visualmente que se debe hacer a continuación. Implican movimiento, cambio de animaciones y audio.
+ 
+ 
+REGISTRO DE PROGRESO DEL JUEGO
+	Como se ha mostrado anteriormente, la pantalla de Cargar del menú principal muestra partidas que están a medias. El progreso de la partida se guarda automáticamente al inicio de cada escena mediante el script AutoSave.
+ 
+Para recoger el tiempo utilizado para superar el nivel se usa el script Timer, con el que se obtiene el tiempo en un formato minutos:segundos:milisegundos.
+ 
+	Para que las funciones anteriores se apliquen a la partida correcta, se recoge su código en un script singleton que viaja entre escenas.
+ 
+Para abandonar la partida, se puede pulsar la tecla Escape, que muestra un panel que te permite cerrar la aplicación o volver al menú inicial. Al cargar esa partida de nuevo estarás al principio de la escena donde abandonaste.
+ 
+
