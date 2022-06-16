@@ -1,0 +1,46 @@
+3.   ANÁLISIS DE LA SOLUCIÓN
+3.1.  	Requisitos
+Requisitos funcionales
+RF1 → El juego tendrá una pantalla inicial que se mostrará al iniciar la aplicación. No requerirá login.
+RF2 → El jugador podrá ver los créditos y agradecimientos del juego.
+RF3 → El jugador podrá empezar una partida nueva.
+RF4 → El jugador podrá continuar una partida guardada anteriormente.
+RF5 → El jugador podrá guardar los datos de su partida para poder retomarla posteriormente (Se relaciona con el RF4).
+RF6 → El jugador controlará un personaje.
+RF7 → El juego contará con niveles que consisten en escapar de un espacio cerrado.
+RF8 → Una partida tendrá varios niveles que se presentarán ordenados y de forma sucesiva. Hasta que no termine el nivel 1 no se podrá acceder al nivel 2.
+RF9 → El juego tendrá una estructura lineal, por lo que no se podrá volver a un nivel anterior una vez superado en esa partida.
+RF10 → El personaje puede moverse con las flechas de dirección.
+RF11 → El personaje podrá interactuar con su entorno para realizar acciones como coger un objeto, moverlo u obtener una descripción del mismo.
+RF12 → El jugador podrá ver una imagen detallada de algunos objetos con los que interaccione.
+RF13 → El jugador podrá decidir entre distintas opciones que se le presenten durante la partida.
+RF14 → El jugador podrá introducir claves secretas en un panel y comprobar si ha acertado.
+RF15 → El sistema podrá preparar soluciones variables para algunos de los puzles, tanto aleatorias como almacenadas entre varias opciones.
+RF16 → El juego debe registrar el tiempo que el jugador ha tardado en completar cada puzle.
+RF17 → El usuario podrá ingresar un nombre identificativo de 10 letras como máximo al comenzar una partida. Se permitirá que se repita en distintas partidas.
+RF18 → El jugador podrá ver una lista de partidas completadas, con nombre identificativo y tiempo de cada puzle. (Relacionado con RF16)
+Requisitos no funcionales
+RNF1 → El juego se desarrollará en Unity con lenguaje C#.
+RNF2 → Para seleccionar la solución de algunos puzles variables, se usará una base de datos local. Para este fin se utilizará SQLite.
+RNF3 → Algunos puzles requerirán al jugador realizar consultas en la base de datos desde el juego.
+Requisitos de información
+RI1 → Los puzles con soluciones variables entre partidas se seleccionarán aleatoriamente al comenzar el nivel. Tendrán información en la base de datos:
+-	ID (numérico)
+-	Solución
+-	Datos que se usarán como pistas para esa solución.
+RI2 → Datos de partida:
+-	ID (numérico)
+-	Nombre
+-	Tiempo de cada puzle
+-	Tiempo total
+-	Escena Actual
+RI3 → Datos de nivel:
+-	Variables de estado de la partida
+3.2.  	Análisis de escenarios
+A continuación se definen los actores y casos de uso del juego. Los actores son las personas o elementos que interaccionan en el programa. El diagrama de casos de uso sirve para identificar las distintas acciones que realizan los actores y la relación que existe entre ellas:
+ACTORES:
+-	Jugador: Persona que realiza acciones en el juego.
+-	Sistema: Parte del juego que determina ciertos elementos variables del juego.
+		CASOS DE USO:
+ 
+
